@@ -1,14 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — expected-value launch board</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Token Radar <span class="model-tag" id="modelTag">radar-5</span></h1>
+      <p class="tagline">Pre-token protocols ranked by expected value: implied launch value
+        &times; two-year launch odds, every term held-out tested, all 758 protocols accounted for.</p>
+    </div>
+    <div class="snapshot-note" id="snapshotNote"></div>
+  </div>
+  <section class="evidence" id="evidenceStrip" aria-label="Model evidence"></section>
+  <section class="ledger" id="ledgerStrip" aria-label="Protocol ledger"></section>
+</header>
+
+<nav class="tabs" id="viewTabs">
+  <button data-view="board" class="active">Board</button>
+  <button data-view="live">Token already trades</button>
+  <button data-view="market">Market</button>
+  <button data-view="model">Model &amp; evidence</button>
+</nav>
+
+<main>
+  <section id="view-board">
+    <div class="movers" id="movers"></div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search protocol, category, chain">
+      <select id="categoryFilter"></select>
+      <select id="chainFilter"></select>
+      <div class="scope" id="scopeTabs">
+        <button data-scope="all" class="active">All ranked</button>
+        <button data-scope="watchlist">Watchlist</button>
+        <button data-scope="early">Early (below floor)</button>
+      </div>
+      <select id="verdictFilter">
+        <option value="">Any verdict</option>
+        <option value="farm">Farm</option>
+        <option value="thin">Thin</option>
+        <option value="skip">Skip</option>
+      </select>
+      <span class="row-count" id="rowCount"></span>
+    </div>
+    <div class="chart" id="topChart"></div>
+    <div class="table-wrap">
+      <table id="boardTable">
+        <thead><tr id="boardHead"></tr></thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+    </div>
+    <p class="footnote">Rank is by expected value. The range beside each rank is the bootstrap
+      10–90% interval from 200 refits of both models. Odds are the modelled chance of a launch
+      inside two years for a protocol that records no token today; they fall with age.
+      Verdicts net gas, time at $20/hour and a 4.5% T-bill cost against a pro-rata share of a
+      community pool worth 10% of expected value, shared against farming capital of about
+      4% of TVL.</p>
+  </section>
+
+  <section id="view-live" hidden>
+    <p class="section-note">These protocols already record a token with a market cap, so they are
+      not launches to come. The non-CEX rows are the calibration peers the value model is fitted
+      and backtested on.</p>
+    <div class="table-wrap">
+      <table id="liveTable">
+        <thead><tr>
+          <th>Protocol</th><th>Category</th><th class="num">TVL</th>
+          <th class="num">Market cap</th><th class="num">Mcap / TVL</th><th>Symbol</th>
+        </tr></thead>
+        <tbody id="liveBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-market" hidden>
+    <div class="chart" id="categoryChart"></div>
+    <div class="table-wrap">
+      <table id="marketTable">
+        <thead><tr>
+          <th>Category</th><th class="num">Ranked</th><th class="num">Board TVL</th>
+          <th class="num">Expected value</th><th class="num">Category multiple</th>
+          <th class="num">Peer token rate</th><th>Strongest protocol</th>
+        </tr></thead>
+        <tbody id="marketBody"></tbody>
+      </table>
+    </div>
+    <p class="footnote">Selecting a category filters the board. The multiple is calibration A's
+      shrunk category median; the peer token rate is the shrunk share of comparable protocols
+      that already record a token.</p>
+  </section>
+
+  <section id="view-model" hidden>
+    <div id="modelBody"></div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" hidden>
+  <button class="drawer-close" id="drawerClose" aria-label="Close detail">&times;</button>
+  <div id="drawerBody"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
