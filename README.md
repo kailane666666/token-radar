@@ -84,6 +84,21 @@ offline; it renders with no network.
 - `screenshots/` — board, detail drawer, filtered view (1440×900)
 - `vendor/makefun-board.ts` — the make.fun kit's dossier builder, unmodified
 
+## Status & roadmap
+
+Actively maintained. The committed board is built from the 2026-11-14
+snapshot; next steps, in order:
+
+- **Refresh the snapshot** — re-run the pipeline on current DefiLlama data
+  and publish the updated board (the model refits itself on every run).
+- **Widen coverage** — review the ledger lanes for protocols that have
+  become rankable since the snapshot and add any that now pass the rule.
+- **Sharpen the odds model** — test additional launch signals (funding,
+  points-programme activity) against the same held-out bar: a term is only
+  kept if it improves both tests.
+
+Issues and suggestions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
